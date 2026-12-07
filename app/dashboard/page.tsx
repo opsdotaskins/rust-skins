@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { getUserOrders, getUserTransactions } from "@/lib/orders";
-import { Price } from "@/components/Price";
+import { Tokens } from "@/components/Price";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -42,9 +42,9 @@ export default async function DashboardHome() {
       )}
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="corner-brackets rounded-xl border border-gold/25 bg-card p-5 shadow-glow-soft">
-          <p className="engraved text-[10px] text-sage">Wallet balance</p>
-          <Price gbpMinor={user.balanceMinor} className="mt-1 block text-2xl text-gold" />
-          <Link href="/dashboard/wallet" className="btn-gold mt-3 w-full text-sm">Top up</Link>
+          <p className="engraved text-[10px] text-sage">HIGHLAND TOKENS</p>
+          <Tokens minor={user.balanceMinor} className="mt-1 block text-2xl text-gold" />
+          <Link href="/dashboard/wallet" className="btn-gold mt-3 w-full text-sm">Buy tokens</Link>
         </div>
         <div className="rounded-xl border border-hairline bg-card p-5">
           <p className="engraved text-[10px] text-sage">Total orders</p>
@@ -53,7 +53,7 @@ export default async function DashboardHome() {
         </div>
         <div className="rounded-xl border border-hairline bg-card p-5">
           <p className="engraved text-[10px] text-sage">Lifetime spend</p>
-          <Price gbpMinor={spentMinor} className="mt-1 block text-2xl text-parchment" />
+          <Tokens minor={spentMinor} className="mt-1 block text-2xl text-parchment" />
           <Link href="/catalog" className="mt-3 inline-block text-sm text-teal hover:text-gold">Browse the vault →</Link>
         </div>
       </div>
@@ -82,7 +82,7 @@ export default async function DashboardHome() {
                     <span className="capitalize text-teal">{o.status}</span>
                   </p>
                 </div>
-                <Price gbpMinor={o.totalMinor} className="text-gold" />
+                <Tokens minor={o.totalMinor} className="text-gold" />
               </li>
             ))}
           </ul>

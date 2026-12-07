@@ -110,11 +110,11 @@ export function PaymentReturnClient({ initialRef }: { initialRef: string }) {
           </svg>
         </div>
         <h1 className="font-display text-3xl font-bold text-parchment">
-          {isTopup ? "Wallet Top-up Successful!" : "Payment Confirmed!"}
+          {isTopup ? "HIGHLAND TOKENS Added!" : "Payment Confirmed!"}
         </h1>
         <p className="mt-2 text-sm text-sage">
           {isTopup
-            ? "Your wallet balance has been topped up successfully."
+            ? "Your HIGHLAND TOKENS have been added to your account."
             : "Your order has been paid and your skins are being prepared for Steam delivery."}
         </p>
         <p className="mt-2 font-mono text-sm text-gold">{ref}</p>
@@ -131,7 +131,7 @@ export function PaymentReturnClient({ initialRef }: { initialRef: string }) {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           {isTopup ? (
             <>
-              <Link href="/dashboard/wallet" className="btn-gold">View Wallet</Link>
+              <Link href="/dashboard/wallet" className="btn-gold">View Tokens</Link>
               <Link href="/catalog" className="btn-ghost">Explore Catalog</Link>
             </>
           ) : (
@@ -166,7 +166,7 @@ export function PaymentReturnClient({ initialRef }: { initialRef: string }) {
 
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         {isTopup ? (
-          <Link href="/dashboard/wallet" className="btn-gold">Back to Wallet</Link>
+          <Link href="/dashboard/wallet" className="btn-gold">Back to Tokens</Link>
         ) : (
           <Link href="/checkout" className="btn-gold">Back to Checkout</Link>
         )}

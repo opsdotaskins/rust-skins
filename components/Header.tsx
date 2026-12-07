@@ -1,5 +1,6 @@
 "use client";
 
+import { formatTokens } from "@/lib/tokens";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -96,8 +97,8 @@ export function Header({ user }: { user: HeaderUser | null }) {
           <div className="ml-auto flex items-center gap-1.5">
             {user ? (
               <Link href="/dashboard/wallet" className="hidden items-center gap-1.5 rounded-md border border-gold/30 bg-gold/10 px-3 py-1.5 text-sm sm:flex">
-                <span className="engraved text-[9px] text-sage">Balance</span>
-                <span className="font-mono text-gold">{format(user.balanceMinor)}</span>
+                <span className="engraved text-[9px] text-sage">Tokens</span>
+                <span className="font-mono text-gold">{formatTokens(user.balanceMinor)}</span>
               </Link>
             ) : null}
             <Link href={user ? "/dashboard" : "/login"} aria-label="Account" className="grid h-9 w-9 place-items-center rounded-md text-sage hover:bg-panel hover:text-gold">

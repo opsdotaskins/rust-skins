@@ -9,7 +9,8 @@ import {
   SIH_TEST_MODE,
   SihError,
 } from "./sih";
-import { convertFromMinor, formatMinor, toGbpMinor, type CurrencyCode } from "./currency";
+import { convertFromMinor, formatAmount, formatMinor, toGbpMinor, type CurrencyCode } from "./currency";
+import { formatTokens } from "./tokens";
 import { buildInvoicePdf } from "./invoice";
 import {
   sendEmail,
@@ -42,7 +43,7 @@ export class SteamNotLinkedError extends Error {
 /** Raised when the wallet cannot cover the order (card fallback disabled for live buys). */
 export class InsufficientBalanceError extends Error {
   constructor() {
-    super("Your wallet balance does not cover this order.");
+    super("Your HIGHLAND TOKENS balance does not cover this order.");
     this.name = "InsufficientBalanceError";
   }
 }
@@ -210,7 +211,16 @@ export async function createOrder(
   };
 }
 
-export async function topUp(userId: number, amountMinor: number, reference?: string) {
+/**
+ * Credit purchased HIGHLAND TOKENS (1 base minor unit = 1 HT). `paid` is the
+ * card amount actually charged, shown on the receipt.
+ */
+export async function topUp(
+  userId: number,
+  amountMinor: number,
+  reference?: string,
+  paid?: { amount: number; currency: CurrencyCode }
+) {
   if (amountMinor <= 0) throw new Error("Invalid amount");
   await ensureDb();
   const [u] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
@@ -223,14 +233,14 @@ export async function topUp(userId: number, amountMinor: number, reference?: str
     userId,
     type: "topup",
     amountMinor,
-    description: "Wallet top-up",
+    description: `Purchased ${formatTokens(amountMinor)}${paid ? ` for ${formatAmount(paid.amount, paid.currency)}` : ""}`,
   });
   const newBalance = u.balanceMinor + amountMinor;
 
   // Receipt email with a PDF invoice. Never fail the top-up because of email.
   try {
     const ref = reference ?? `TOPUP-${userId}-${Date.now().toString(36).toUpperCase()}`;
-    const amount = formatMinor(amountMinor, "USD");
+    const amount = paid ? formatAmount(paid.amount, paid.currency) : formatMinor(amountMinor, "USD");
     const pdf = await buildInvoicePdf({
       reference: ref,
       date: new Date(),
@@ -239,15 +249,15 @@ export async function topUp(userId: number, amountMinor: number, reference?: str
         email: u.email,
         address: `${u.street}, ${u.city}, ${u.country} ${u.postalCode}`,
       },
-      lines: [{ name: "rust-skins.com wallet top-up", price: amount }],
+      lines: [{ name: `${formatTokens(amountMinor)} (HIGHLAND TOKENS)`, price: amount }],
       subtotal: amount,
       total: amount,
-      currency: "USD",
+      currency: paid?.currency ?? "USD",
     });
     await sendEmail({
       to: u.email,
-      subject: `rust-skins.com wallet top-up ${ref}`,
-      html: topUpReceiptEmail(u.firstName, ref, amount, formatMinor(newBalance, "USD")),
+      subject: `rust-skins.com HIGHLAND TOKENS purchase ${ref}`,
+      html: topUpReceiptEmail(u.firstName, ref, amount, formatTokens(amountMinor), formatTokens(newBalance)),
       attachments: [{ filename: `receipt-${ref}.pdf`, content: pdf, contentType: "application/pdf" }],
     });
   } catch (e) {
@@ -408,7 +418,7 @@ export async function createWalletTopupInvoice(
     referenceId: reference,
     amount: payAmount,
     currency,
-    description: `rust-skins.com wallet top-up`,
+    description: `rust-skins.com ${formatTokens(amountMinor)} (HIGHLAND TOKENS)`,
     customer: user,
     metadata: {
       type: "wallet_topup",
@@ -617,7 +627,10 @@ export async function handleCorefyPaymentWebhook(payload: {
   if (status === "processed") {
     if (invoice.type === "wallet_topup") {
       if (invoice.status !== "processed") {
-        await topUp(invoice.userId!, invoice.amountMinor, referenceId);
+        await topUp(invoice.userId!, invoice.amountMinor, referenceId, {
+          amount: Number(invoice.payAmount),
+          currency: invoice.payCurrency as CurrencyCode,
+        });
       }
     } else if (invoice.type === "checkout" && invoice.orderId) {
       await completePaidOrder(invoice.orderId);

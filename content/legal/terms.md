@@ -8,9 +8,9 @@ These Terms & Conditions govern your use of **rust-skins.com** and purchases fro
 
 You can contact us at **info@rust-skins.com**.
 
-In these Terms, the **Website** means rust-skins.com; an **Account** means your customer account; an **Item** means a digital Rust skin offered for sale; an **Order** means your request to purchase one or more Items; and **Account Balance** means the purchase credit recorded in your Account following a top-up or an applicable refund.
+In these Terms, the **Website** means rust-skins.com; an **Account** means your customer account; an **Item** means a digital Rust skin offered for sale; an **Order** means your request to purchase one or more Items; and **HIGHLAND TOKENS** (or **Tokens**, symbol **HT**) means the internal store credit recorded in your Account after you buy Tokens or following an applicable refund. Tokens are used only to purchase Items on the Website.
 
-Read these Terms before creating an Account, adding funds or placing an Order. The [Payment Policy](/legal/payment), [Account Balance & Top-Up Policy](/legal/balance), [Digital Delivery Policy](/legal/delivery) and [Refund & Cancellation Policy](/legal/refunds) explain the relevant transaction rules and form part of the applicable agreement. Our [Privacy Policy](/legal/privacy) and [Cookie Policy](/legal/cookies) explain our handling of personal data and similar technologies.
+Read these Terms before creating an Account, buying Tokens or placing an Order. The [Payment Policy](/legal/payment), [HIGHLAND TOKENS Policy](/legal/balance), [Digital Delivery Policy](/legal/delivery) and [Refund & Cancellation Policy](/legal/refunds) explain the relevant transaction rules and form part of the applicable agreement. Our [Privacy Policy](/legal/privacy) and [Cookie Policy](/legal/cookies) explain our handling of personal data and similar technologies.
 
 Nothing in these Terms excludes or limits rights that cannot lawfully be excluded or limited. Mandatory consumer protections take priority over any inconsistent provision.
 
@@ -26,7 +26,7 @@ You need a compatible Steam account and access to Rust to use Items as intended.
 
 You must be at least 18 years old, have legal capacity to enter into a binding contract and be legally permitted to use the service where you live and access it.
 
-We do not provide purchases, Account top-ups or delivery services to customers resident in or accessing the service from:
+We do not provide purchases, Token purchases or delivery services to customers resident in or accessing the service from:
 
 - Afghanistan;
 - Belarus;
@@ -50,7 +50,7 @@ We do not provide purchases, Account top-ups or delivery services to customers r
 
 Services may also be unavailable where a transaction is prohibited by applicable law, sanctions or payment restrictions. You must not misrepresent your location, identity or payment information, or use a VPN, proxy or another method to evade applicable restrictions.
 
-If a restriction prevents us from fulfilling an Order or continuing an Account, we will address pending Orders and unused paid balance under the applicable refund rules, except to the extent a legal prohibition prevents a payment. Being ineligible does not by itself entitle us to confiscate your funds.
+If a restriction prevents us from fulfilling an Order or continuing an Account, we will address pending Orders and unused purchased Tokens under the applicable refund rules, except to the extent a legal prohibition prevents a payment. Being ineligible does not by itself entitle us to confiscate your funds.
 
 ### 4. Accounts and security
 
@@ -74,21 +74,21 @@ If an obvious pricing or listing error affects an Order, we will explain it and 
 
 ### 6. Prices, currencies and payments
 
-Purchases are available in EUR, GBP and USD. We accept Visa and Mastercard. Account Balance may be used in accordance with the options presented at checkout.
+Items can be paid for directly by Visa or Mastercard in EUR, GBP or USD, or with HIGHLAND TOKENS. Every Item shows its price in Tokens. You buy Tokens by card in EUR, GBP or USD at the rate shown in the Token calculator before payment (currently 100 HT = USD 1.00, with the EUR and GBP price displayed before you pay).
 
 The total payable, transaction currency and any applicable taxes or Company charges will be disclosed before you authorise payment. Your bank or card issuer may separately apply currency-conversion charges or other charges under your agreement with it.
 
-Payments are handled through third-party payment service providers. A payment may require authentication, authorisation or verification before we can fulfil an Order or make a top-up available. A temporary authorisation may appear before a payment is completed or released.
+Payments are handled through third-party payment service providers. A payment may require authentication, authorisation or verification before we can fulfil an Order or make a Token purchase available. A temporary authorisation may appear before a payment is completed or released.
 
 The involvement of a payment service provider does not transfer our obligations as the seller to that provider. See the [Payment Policy](/legal/payment).
 
-### 7. Account Balance
+### 7. HIGHLAND TOKENS
 
-You may add funds to your Account Balance for purchases on the Website. Balance is purchase credit for this service and cannot be used to pay third parties or transferred between customers. We do not offer a customer-to-customer money-transfer or currency-exchange facility through Account Balance.
+The Website does not hold money for you. When you add credit, you buy HIGHLAND TOKENS — an internal store credit used only to purchase Items on the Website. Tokens are not money, e-money, a cryptocurrency or a financial product. They cannot be withdrawn as cash, used to pay third parties, exchanged for another currency or transferred between customers.
 
-Unused paid balance may be refunded by emailing **info@rust-skins.com**. This is a refund of unused top-up funds, rather than a payout from selling Items. We may verify the Account, original payment and refundable amount before processing the request.
+Unused purchased Tokens may be refunded by emailing **info@rust-skins.com**. The refund is the amount you actually paid for the unused Tokens, rather than a payout from selling Items. We may verify the Account, original payment and refundable amount before processing the request.
 
-Refunds are normally returned to the original payment method. We do not require you to buy an Item to recover unused paid balance. Inactivity or Account closure does not by itself extinguish your right to request a refund. Full rules appear in the [Account Balance & Top-Up Policy](/legal/balance).
+Refunds are normally returned to the original payment method. We do not require you to buy an Item to recover unused purchased Tokens. Inactivity or Account closure does not by itself extinguish your right to request a refund. Full rules appear in the [HIGHLAND TOKENS Policy](/legal/balance).
 
 ### 8. Digital delivery
 
@@ -104,13 +104,13 @@ If delivery has not completed within 24 hours, contact **info@rust-skins.com** w
 
 If applicable law gives you a cooling-off right for a distance contract, you may exercise it within the applicable period, generally 14 calendar days from contract conclusion for digital content or services, subject to the relevant statutory conditions and exceptions.
 
-Where the digital-content exception applies, supply during that period will begin only after your prior express consent and acknowledgement that you will lose the cooling-off right when supply begins. We will provide the required confirmation. Acceptance of these Terms or a balance top-up alone does not provide that separate consent and acknowledgement.
+Where the digital-content exception applies, supply during that period will begin only after your prior express consent and acknowledgement that you will lose the cooling-off right when supply begins. We will provide the required confirmation. Acceptance of these Terms or a balance Token purchase alone does not provide that separate consent and acknowledgement.
 
 Loss of a cooling-off right does not remove remedies for non-delivery, an incorrect Item, content not conforming to the contract or other matters protected by law.
 
 Outside applicable legal rights and the refund situations described in our policies, we do not offer a voluntary return merely because you change your mind after an Item has been correctly delivered. Market-price changes alone are not grounds for a refund.
 
-Unused paid Account Balance remains refundable under section 7. See the [Refund & Cancellation Policy](/legal/refunds) for the request procedure, refund timing and optional cancellation form.
+Unused purchased HIGHLAND TOKENS remain refundable under section 7. See the [Refund & Cancellation Policy](/legal/refunds) for the request procedure, refund timing and optional cancellation form.
 
 ### 10. Acceptable use and transaction checks
 
@@ -128,11 +128,11 @@ We may carry out proportionate checks and request information reasonably necessa
 
 ### 11. Suspension, closure and outstanding amounts
 
-We may restrict an Account, top-up, Order or delivery where reasonably necessary to address a material breach, suspected unauthorised activity, security risk, legal restriction or a legitimate payment investigation. Measures will be proportionate to the issue and reviewed when relevant information becomes available.
+We may restrict an Account, Token purchase, Order or delivery where reasonably necessary to address a material breach, suspected unauthorised activity, security risk, legal restriction or a legitimate payment investigation. Measures will be proportionate to the issue and reviewed when relevant information becomes available.
 
 Where reasonably possible and lawful, we will tell you the reason and how to contact us to resolve the matter. Urgent security or legal action may require a restriction before notice.
 
-You may request Account closure at **info@rust-skins.com**. Pending Orders, refunds and unused paid balance will be settled as appropriate. We may retain records needed for legal obligations, claims and legitimate fraud prevention under the Privacy Policy. We will not automatically forfeit unused paid balance as a penalty for suspension or closure.
+You may request Account closure at **info@rust-skins.com**. Pending Orders, refunds and unused purchased Tokens will be settled as appropriate. We may retain records needed for legal obligations, claims and legitimate fraud prevention under the Privacy Policy. We will not automatically forfeit unused purchased Tokens as a penalty for suspension or closure.
 
 ### 12. Third-party platforms and intellectual property
 
@@ -150,7 +150,7 @@ We are responsible for loss or damage that is a foreseeable result of our breach
 
 For consumers, we do not exclude or restrict statutory rights relating to digital content or services. Nothing limits liability for fraud, fraudulent misrepresentation, death or personal injury caused by negligence, or any other liability that cannot lawfully be limited.
 
-If you use the service for business purposes, then, to the extent permitted by law and subject to the preceding paragraph, we are not liable for loss of business profits, business opportunity or business goodwill. Our liability for a business customer's claim is limited to the amount paid for the affected transaction. This limit does not permit retention of any separate unused paid balance or refund otherwise due.
+If you use the service for business purposes, then, to the extent permitted by law and subject to the preceding paragraph, we are not liable for loss of business profits, business opportunity or business goodwill. Our liability for a business customer's claim is limited to the amount paid for the affected transaction. This limit does not permit retention of any separate unused purchased Tokens or refund otherwise due.
 
 ### 14. Complaints and payment disputes
 
@@ -162,7 +162,7 @@ You may ask us to review a decision by replying with any additional information.
 
 We may update these Terms to reflect changes to the service, law or security requirements. We will publish the revised version and update its date. Material changes affecting ongoing Account use will be notified reasonably in advance where practicable and required.
 
-An update does not retrospectively change an accepted Order or remove accrued rights, including the right to recover unused paid balance. If a change requires fresh agreement, we will obtain it before applying it. You may stop using the service and request closure and any refund due.
+An update does not retrospectively change an accepted Order or remove accrued rights, including the right to recover unused purchased Tokens. If a change requires fresh agreement, we will obtain it before applying it. You may stop using the service and request closure and any refund due.
 
 ### 16. Governing law and general provisions
 

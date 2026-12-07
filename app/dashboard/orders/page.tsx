@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { getUserOrders, getUserTransactions } from "@/lib/orders";
-import { Price } from "@/components/Price";
+import { Tokens } from "@/components/Price";
 
 export const metadata: Metadata = {
   title: "Orders & activity",
@@ -46,7 +46,7 @@ export default async function OrdersPage() {
                       {new Date(o.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                     </td>
                     <td className="py-3 pr-4 capitalize text-teal">{o.status}</td>
-                    <td className="py-3 pr-4 text-right"><Price gbpMinor={o.totalMinor} className="text-gold" /></td>
+                    <td className="py-3 pr-4 text-right"><Tokens minor={o.totalMinor} className="text-gold" /></td>
                     <td className="py-3 text-right">
                       <Link href={`/order/${o.reference}`} className="text-teal hover:text-gold">View</Link>
                     </td>
@@ -59,7 +59,7 @@ export default async function OrdersPage() {
       </section>
 
       <section className="card-surface p-6">
-        <h2 className="mb-4 font-display text-lg font-semibold text-parchment">Wallet activity</h2>
+        <h2 className="mb-4 font-display text-lg font-semibold text-parchment">Token activity</h2>
         {txns.length === 0 ? (
           <p className="py-6 text-center text-sm text-sage">No activity yet.</p>
         ) : (
@@ -88,12 +88,12 @@ export default async function OrdersPage() {
                       <p className="text-xs text-sage">
                         {new Date(t.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                         {" · "}
-                        <span className="capitalize">{t.type}</span>
+                        <span className="capitalize">{t.type === "topup" ? "token purchase" : t.type}</span>
                       </p>
                     </div>
                   </div>
-                  <Price
-                    gbpMinor={Math.abs(t.amountMinor)}
+                  <Tokens
+                    minor={Math.abs(t.amountMinor)}
                     className={t.amountMinor >= 0 ? "text-profit" : "text-parchment"}
                   />
                 </li>

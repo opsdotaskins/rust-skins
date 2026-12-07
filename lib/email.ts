@@ -110,17 +110,18 @@ export function orderConfirmationEmail(
   );
 }
 
-export function topUpReceiptEmail(name: string, reference: string, amount: string, balance: string) {
+export function topUpReceiptEmail(name: string, reference: string, amount: string, tokens: string, balance: string) {
   return shell(
-    "Wallet top-up received",
-    `<h1 style="font-size:20px;margin:0 0 12px">Top-up received</h1>
-     <p style="color:#8FA093;margin:0 0 20px">Hi ${escapeHtml(name)}, your rust-skins.com wallet has been topped up. Your receipt is attached as a PDF.</p>
+    "HIGHLAND TOKENS purchased",
+    `<h1 style="font-size:20px;margin:0 0 12px">Tokens added</h1>
+     <p style="color:#8FA093;margin:0 0 20px">Hi ${escapeHtml(name)}, ${escapeHtml(tokens)} have been added to your rust-skins.com account. Your receipt is attached as a PDF.</p>
      <table role="presentation" width="100%" style="border-collapse:collapse;font-size:14px">
        <tr><td style="padding:8px 0;border-bottom:1px solid #25382E">Reference</td><td style="padding:8px 0;border-bottom:1px solid #25382E;text-align:right;font-family:monospace">${escapeHtml(reference)}</td></tr>
-       <tr><td style="padding:8px 0;border-bottom:1px solid #25382E">Amount added</td><td style="padding:8px 0;border-bottom:1px solid #25382E;text-align:right;font-family:monospace;color:#E8B44A">${amount}</td></tr>
-       <tr><td style="padding:12px 0;font-weight:700">New balance</td><td style="padding:12px 0;text-align:right;font-family:monospace;font-weight:700;color:#E8B44A">${balance}</td></tr>
+       <tr><td style="padding:8px 0;border-bottom:1px solid #25382E">Amount paid</td><td style="padding:8px 0;border-bottom:1px solid #25382E;text-align:right;font-family:monospace">${amount}</td></tr>
+       <tr><td style="padding:8px 0;border-bottom:1px solid #25382E">Tokens added</td><td style="padding:8px 0;border-bottom:1px solid #25382E;text-align:right;font-family:monospace;color:#E8B44A">${escapeHtml(tokens)}</td></tr>
+       <tr><td style="padding:12px 0;font-weight:700">Token balance</td><td style="padding:12px 0;text-align:right;font-family:monospace;font-weight:700;color:#E8B44A">${balance}</td></tr>
      </table>
-     <p style="color:#8FA093;font-size:13px;margin-top:20px">Unused paid balance can be refunded on request — see our Account Balance policy.</p>`
+     <p style="color:#8FA093;font-size:13px;margin-top:20px">Unused purchased tokens can be refunded on request — see our HIGHLAND TOKENS Policy.</p>`
   );
 }
 

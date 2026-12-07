@@ -3,11 +3,12 @@ import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/config";
 import { getCurrentUser } from "@/lib/auth";
 import { getUserTransactions } from "@/lib/orders";
-import { Price } from "@/components/Price";
+import { Tokens } from "@/components/Price";
+import { TOKEN } from "@/lib/tokens";
 import { TopUpForm } from "@/components/dashboard/TopUpForm";
 
 export const metadata: Metadata = {
-  title: "Wallet",
+  title: "HIGHLAND TOKENS",
   robots: { index: false, follow: false },
 };
 
@@ -20,28 +21,28 @@ export default async function WalletPage() {
   return (
     <div className="space-y-6">
       <div className="corner-brackets rounded-xl border border-gold/25 bg-card p-6 shadow-glow-soft">
-        <p className="engraved text-[10px] text-sage">Available balance</p>
-        <Price gbpMinor={user.balanceMinor} className="mt-1 block text-4xl text-gold" />
-        <p className="mt-2 text-sm text-sage">Use your balance for one-tap checkout on any relic.</p>
+        <p className="engraved text-[10px] text-sage">Your {TOKEN.name}</p>
+        <Tokens minor={user.balanceMinor} className="mt-1 block text-4xl text-gold" />
+        <p className="mt-2 text-sm text-sage">Spend tokens for one-tap checkout on any relic.</p>
         <p className="mt-1 text-xs text-sage/80">
-          To request a refund of unused paid balance, email{" "}
+          To request a refund of unused purchased tokens, email{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className="text-teal hover:text-gold">{CONTACT_EMAIL}</a> with your Account email and
-          top-up reference. Do not include full card details, passwords or security codes. See the{" "}
-          <Link href="/legal/balance" className="text-teal hover:text-gold">Account Balance &amp; Top-Up Policy</Link>.
+          token purchase reference. Do not include full card details, passwords or security codes. See the{" "}
+          <Link href="/legal/balance" className="text-teal hover:text-gold">{TOKEN.name} Policy</Link>.
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div>
-          <h2 className="mb-3 font-display text-lg font-semibold text-parchment">Top up your wallet</h2>
+          <h2 className="mb-3 font-display text-lg font-semibold text-parchment">Buy {TOKEN.name}</h2>
           <TopUpForm />
         </div>
 
         <div>
-          <h2 className="mb-3 font-display text-lg font-semibold text-parchment">Recent top-ups</h2>
+          <h2 className="mb-3 font-display text-lg font-semibold text-parchment">Recent token purchases</h2>
           <div className="card-surface p-4">
             {topups.length === 0 ? (
-              <p className="py-6 text-center text-sm text-sage">No top-ups yet.</p>
+              <p className="py-6 text-center text-sm text-sage">No token purchases yet.</p>
             ) : (
               <ul className="divide-y divide-hairline">
                 {topups.map((t) => (
@@ -52,7 +53,7 @@ export default async function WalletPage() {
                         {new Date(t.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                       </p>
                     </div>
-                    <Price gbpMinor={t.amountMinor} className="text-profit" />
+                    <Tokens minor={t.amountMinor} className="text-profit" />
                   </li>
                 ))}
               </ul>

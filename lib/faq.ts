@@ -34,8 +34,8 @@ export const FAQ: { q: string; a: string }[] = [
     a: `Email us at ${CONTACT_EMAIL} about any order, delivery, refund or account question. We aim to give an ${VALUES.supportResponse}.`,
   },
   {
-    q: "How does the store wallet work?",
-    a: `You can top up your rust-skins.com balance and use it to purchase skins. Unused paid balance can be refunded at any time — email ${CONTACT_EMAIL} with your account email and top-up reference. Refunds normally go back to the original payment method.`,
+    q: "What are HIGHLAND TOKENS?",
+    a: `HIGHLAND TOKENS (HT) are the store's internal credit. You buy tokens with a card in EUR, GBP or USD using the calculator in your dashboard (100 HT = $1.00), then spend them on skins — every skin shows its price in tokens. You can also pay for skins directly by card. Tokens cannot be withdrawn as cash, exchanged or transferred to other users. Unused purchased tokens can be refunded at any time — email ${CONTACT_EMAIL} with your account email and token purchase reference. Refunds normally go back to the original payment method.`,
   },
   {
     q: "What do the rarity colours mean?",

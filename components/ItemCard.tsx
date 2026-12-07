@@ -94,7 +94,7 @@ export function ItemCard({ item }: { item: ItemWithRefs }) {
           {item.name}
         </Link>
         <div className="mt-auto flex items-center justify-between pt-2">
-          <PriceWithOld priceMinor={item.priceMinor} oldPriceMinor={item.oldPriceMinor} />
+          <PriceWithOld priceMinor={item.priceMinor} oldPriceMinor={item.oldPriceMinor} showTokens />
           <button
             type="button"
             onClick={() =>

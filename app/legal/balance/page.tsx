@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Account Balance & Top-Up Policy",
-  description: "How Account Balance top-ups and refunds of unused paid balance work on rust-skins.com.",
+  title: "HIGHLAND TOKENS Policy",
+  description: "How HIGHLAND TOKENS work on rust-skins.com — buying tokens, spending them on skins and refunding unused tokens.",
   alternates: { canonical: "/legal/balance" },
 };
 

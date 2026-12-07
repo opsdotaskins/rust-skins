@@ -43,7 +43,7 @@ We may fulfil an Order in more than one trade offer where necessary. Each part m
 
 Delivery is completed when the relevant Steam trade is successfully accepted and the ordered Item is transferred to the Steam inventory specified for that Order.
 
-An Order confirmation, payment receipt, top-up credit, internal status or unaccepted trade offer alone is not proof of completed delivery. Relevant Steam trade references and transfer records may be used to investigate a delivery question, together with any other reliable evidence.
+An Order confirmation, payment receipt, Token credit, internal status or unaccepted trade offer alone is not proof of completed delivery. Relevant Steam trade references and transfer records may be used to investigate a delivery question, together with any other reliable evidence.
 
 After transfer, use and any further movement of the Item are subject to Steam and Rust rules. We do not guarantee that an Item can be resold or traded again at a particular time or price. An inability to trade an Item onwards is not the same as non-delivery, but it does not excuse an undisclosed restriction where the contractual description or applicable law required disclosure.
 

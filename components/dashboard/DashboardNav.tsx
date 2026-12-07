@@ -6,7 +6,7 @@ import { useState } from "react";
 
 const LINKS = [
   { href: "/dashboard", label: "Overview", exact: true },
-  { href: "/dashboard/wallet", label: "Wallet" },
+  { href: "/dashboard/wallet", label: "Tokens" },
   { href: "/dashboard/orders", label: "Orders & activity" },
   { href: "/dashboard/steam", label: "Steam account" },
   { href: "/wishlist", label: "Wishlist" },

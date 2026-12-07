@@ -7,6 +7,7 @@ import { useCart } from "./providers";
 import { useCurrency } from "./currency-helpers";
 import { PaymentLogos } from "./PaymentLogos";
 import { VALUES } from "@/lib/config";
+import { TOKEN, formatTokens } from "@/lib/tokens";
 
 export function CheckoutForm({
   seller,
@@ -137,7 +138,7 @@ export function CheckoutForm({
               <PaymentLogos />
             </label>
 
-            {/* rust-skins.com wallet */}
+            {/* HIGHLAND TOKENS */}
             <label
               className={`flex cursor-pointer items-center justify-between rounded-lg border p-4 transition-all ${
                 paymentMethod === "wallet"
@@ -156,23 +157,23 @@ export function CheckoutForm({
                   className="accent-[#E8B44A]"
                 />
                 <div>
-                  <span className="block text-sm font-medium text-parchment">rust-skins.com wallet</span>
+                  <span className="block text-sm font-medium text-parchment">{TOKEN.name}</span>
                   <span className="mt-0.5 block text-xs text-sage">
                     {canUseBalance
-                      ? "Pay instantly using your available account balance"
-                      : "Insufficient balance"}
+                      ? `Pay ${formatTokens(totalMinor)} from your tokens`
+                      : `You need ${formatTokens(totalMinor - balanceMinor)} more`}
                   </span>
                 </div>
               </div>
               <div className="text-right">
-                <span className="font-mono text-sm text-gold">{format(balanceMinor)}</span>
+                <span className="font-mono text-sm text-gold">{formatTokens(balanceMinor)}</span>
                 {!canUseBalance && (
                   <Link
                     href="/dashboard/wallet"
                     onClick={(e) => e.stopPropagation()}
                     className="block text-[11px] text-teal hover:underline"
                   >
-                    Top up wallet
+                    Buy tokens
                   </Link>
                 )}
               </div>
@@ -206,9 +207,13 @@ export function CheckoutForm({
         <div className="my-3 filigree-divider" />
         <div className="flex items-center justify-between">
           <span className="text-parchment">Total</span>
-          <span className="font-mono text-xl text-gold">{format(totalMinor)}</span>
+          <span className="font-mono text-xl text-gold">
+            {paymentMethod === "wallet" ? formatTokens(totalMinor) : format(totalMinor)}
+          </span>
         </div>
-        <p className="mt-1 text-[11px] text-sage">Tax is included in the price.</p>
+        <p className="mt-1 text-[11px] text-sage">
+          {paymentMethod === "wallet" ? `≈ ${format(totalMinor)}` : `or ${formatTokens(totalMinor)}`} · Tax is included in the price.
+        </p>
 
         <label className="mt-5 flex items-start gap-2.5 text-sm text-sage">
           <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 accent-[#E8B44A]" />
@@ -233,10 +238,10 @@ export function CheckoutForm({
               : !agreed
                 ? "Agree to terms to continue"
                 : paymentMethod === "wallet" && !canUseBalance
-                  ? "Top up wallet to continue"
+                  ? "Buy tokens to continue"
                   : paymentMethod === "card"
                     ? `Pay with Card · ${format(totalMinor)}`
-                    : `Pay with Wallet · ${format(totalMinor)}`}
+                    : `Pay with tokens · ${formatTokens(totalMinor)}`}
         </button>
         <p className="mt-3 text-center text-[11px] text-sage">✦ Secure payment · Delivered to Steam via trade offer</p>
       </aside>

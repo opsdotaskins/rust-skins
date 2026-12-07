@@ -92,7 +92,7 @@ export default async function ItemPage({
           </h1>
 
           <div className="mt-4 text-2xl">
-            <PriceWithOld priceMinor={item.priceMinor} oldPriceMinor={item.oldPriceMinor} />
+            <PriceWithOld priceMinor={item.priceMinor} oldPriceMinor={item.oldPriceMinor} showTokens tokensClassName="mt-1 text-base" />
           </div>
 
           <p className="mt-5 leading-relaxed text-sage">{item.description}</p>

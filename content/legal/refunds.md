@@ -4,11 +4,11 @@ Last updated: 25 October 2026
 
 ### 1. Scope and seller
 
-This Policy applies to purchases and Account top-ups on **rust-skins.com**, operated by **BETTERB LTD**, company number **17406491**, of **Dept 7014, 196 High Road, Wood Green, London, United Kingdom, N22 8HH**.
+This Policy applies to purchases and Token purchases on **rust-skins.com**, operated by **BETTERB LTD**, company number **17406491**, of **Dept 7014, 196 High Road, Wood Green, London, United Kingdom, N22 8HH**.
 
-Refund and cancellation requests should be sent to **info@rust-skins.com**. This Policy supplements our [Terms & Conditions](/legal/terms), [Digital Delivery Policy](/legal/delivery) and [Account Balance & Top-Up Policy](/legal/balance).
+Refund and cancellation requests should be sent to **info@rust-skins.com**. This Policy supplements our [Terms & Conditions](/legal/terms), [Digital Delivery Policy](/legal/delivery) and [HIGHLAND TOKENS Policy](/legal/balance).
 
-Nothing in this Policy removes a mandatory consumer right or limits the time allowed by law to bring a claim. Different rules apply to cancelling a digital-content purchase, a problem with delivery and a refund of unused paid balance.
+Nothing in this Policy removes a mandatory consumer right or limits the time allowed by law to bring a claim. Different rules apply to cancelling a digital-content purchase, a problem with delivery and a refund of unused purchased Tokens.
 
 ### 2. Statutory cancellation rights
 
@@ -20,7 +20,7 @@ To exercise an applicable right, send a clear statement that you wish to cancel 
 
 Where the statutory digital-content exception applies, we may start supply during the cooling-off period only after obtaining your prior express consent and acknowledgement that you will lose the cooling-off right when supply begins, together with the confirmation required by law.
 
-An ordinary acceptance of the Terms, payment authorisation or Account top-up alone does not satisfy this separate requirement. If the legal conditions for loss of the right have not been met, we will not rely on the digital-content exception to reject a valid cancellation.
+An ordinary acceptance of the Terms, payment authorisation or Token purchase alone does not satisfy this separate requirement. If the legal conditions for loss of the right have not been met, we will not rely on the digital-content exception to reject a valid cancellation.
 
 Loss of a cooling-off right does not remove remedies for missing delivery, an incorrect Item or content that does not conform to the contract.
 
@@ -46,13 +46,13 @@ For partial delivery, a refund will normally cover the affected portion of the O
 
 If an Item must be transferred back as part of a lawful remedy, use only instructions confirmed through **info@rust-skins.com** and verify the destination. Do not send an Item to an unverified account. Any return arrangement must be compatible with platform restrictions and your statutory rights.
 
-### 6. Unused paid Account Balance
+### 6. Unused purchased HIGHLAND TOKENS
 
-You may request a refund of unused paid Account Balance by emailing **info@rust-skins.com**. This voluntary refund facility is not limited to 14 days after top-up.
+You may request a refund of unused purchased HIGHLAND TOKENS by emailing **info@rust-skins.com**. This voluntary refund facility is not limited to 14 days after Token purchase.
 
 The refundable amount is the unused portion of money actually paid and credited to your Account, taking into account completed purchases, settled refunds and genuine payment reversals. An amount committed to a pending Order must first be reconciled with that Order; you are not required to make a further purchase to recover unused funds.
 
-We may reasonably verify Account control, the original payment and the amount available. A partial use of a top-up does not by itself make the remaining paid balance non-refundable. Inactivity, suspension or Account closure does not by itself cancel the right to a refund.
+We may reasonably verify Account control, the original payment and the amount available. A partial use of a Token purchase does not by itself make the remaining purchased Tokens non-refundable. Inactivity, suspension or Account closure does not by itself cancel the right to a refund.
 
 If a legal prohibition or a genuine unresolved payment dispute prevents immediate repayment, we will explain the position to the extent lawful and resolve the restriction as reasonably possible. Checks will not be used to override a mandatory deadline without a lawful basis.
 
@@ -67,9 +67,9 @@ An Item's later market-price movement, a change in your cosmetic preference or a
 Email **info@rust-skins.com** with:
 
 - the email associated with your Account;
-- your Order or top-up reference and approximate transaction date;
+- your Order or Token purchase reference and approximate transaction date;
 - the amount and currency involved;
-- a short description of the issue or a statement that you want unused balance refunded; and
+- a short description of the issue or a statement that you want unused Tokens refunded; and
 - any relevant trade reference or supporting screenshot.
 
 You do not need to give a reason when exercising a statutory no-reason cancellation right. Do not email full card numbers, card security codes, passwords or Steam Guard codes. We will explain any proportionate verification that is needed.
@@ -78,7 +78,7 @@ Our target is to provide an initial response within **five business days**. A bu
 
 ### 9. Refund method and timing
 
-Refunds are normally made to the original payment method in the currency of the original transaction. If an Order was paid from Account Balance, its reversal normally restores that balance; any unused paid balance may then be refunded to its originating payment method under section 6. A refund payable by law to an original payment method will not be replaced with store credit without your agreement where such agreement is legally required.
+Refunds are normally made to the original payment method in the currency of the original transaction. If an Order was paid with HIGHLAND TOKENS, its reversal normally restores those Tokens to your Account; any unused purchased Tokens may then be refunded to their originating payment method under section 6. A refund payable by law to an original payment method will not be replaced with store credit without your agreement where such agreement is legally required.
 
 If the original method cannot receive the refund, we will work with you and the payment service provider to arrange a lawful alternative after appropriate verification. We will not direct a refund to an unrelated third party.
 

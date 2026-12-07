@@ -39,9 +39,9 @@ export async function POST(req: Request) {
       hppUrl: result.hppUrl,
     });
   } catch (err) {
-    console.error("Wallet top-up creation failed:", err);
+    console.error("Token purchase creation failed:", err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Top-up failed" },
+      { error: err instanceof Error ? err.message : "Token purchase failed" },
       { status: 500 }
     );
   }

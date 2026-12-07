@@ -16,7 +16,7 @@ The information involved depends on how you use the service and the information 
 
 - **Account and contact information:** your email address, account identifier, login information and contact details you provide. Name, date of birth, country, telephone number or billing address may also be required for eligibility, payment or transaction verification, depending on the relevant form and transaction.
 - **Steam and delivery information:** your Steam identifier, profile information made available to us, Steam Trade URL, destination account and relevant trade references, statuses and Item-transfer records.
-- **Orders and Account Balance:** Items ordered, amounts, currency, top-ups, balance adjustments, refund requests, payment references and transaction history.
+- **Orders and HIGHLAND TOKENS:** Items ordered, amounts, currency, Token purchases, balance adjustments, refund requests, payment references and transaction history.
 - **Payment-related information:** payment status, authorisation or authentication results and transaction details returned by payment service providers. Depending on the integration, this may include limited card-identification information, such as card network and masked digits, rather than full card credentials.
 - **Technical and security information:** IP address, browser and device information, request timestamps, sign-in activity, error records and information reasonably needed to identify misuse or investigate a transaction.
 - **Communications:** messages, attachments and information you provide when requesting support, a refund, Account closure or the exercise of a privacy right.
@@ -31,7 +31,7 @@ Where the UK GDPR or EU GDPR applies, we rely on the following bases as appropri
 
 | Purpose | Information involved | Legal basis |
 | --- | --- | --- |
-| Create and administer your Account; handle top-ups, Orders, delivery and refunds | Account, contact, Steam, payment and transaction information | Taking steps at your request before a contract and performing the contract |
+| Create and administer your Account; handle Token purchases, Orders, delivery and refunds | Account, contact, Steam, payment and transaction information | Taking steps at your request before a contract and performing the contract |
 | Provide transactional messages and customer support | Contact, transaction and communication information | Contract performance; legitimate interests in resolving enquiries and keeping service records where the activity falls outside the contract |
 | Protect Accounts, prevent fraud, investigate disputes and enforce reasonable service restrictions | Account, technical, verification and transaction information | Legitimate interests in protecting customers, the Company and the service; legal obligations where a specific rule applies |
 | Maintain accounting records and respond to lawful regulatory or authority requests | Relevant identity, payment, transaction and communication information | Compliance with legal obligations |
@@ -46,7 +46,7 @@ We do not treat acceptance of our Terms as consent to all processing. Where cons
 
 Some information is necessary to create an Account, accept a payment, establish eligibility or deliver an Item. If you do not provide information reasonably needed for one of those purposes, we may be unable to provide the relevant function or complete the transaction. We will identify required information in the relevant form or request.
 
-You may decline optional information requests. A refusal to provide optional information does not remove your rights concerning an existing Order or unused paid balance.
+You may decline optional information requests. A refusal to provide optional information does not remove your rights concerning an existing Order or unused purchased Tokens.
 
 ### 5. Who receives information
 
@@ -75,7 +75,7 @@ You may contact **info@rust-skins.com** for information about safeguards relevan
 We retain personal data only for as long as reasonably necessary for its purpose, including applicable legal, accounting, security and claims requirements. Retention depends on the record category:
 
 - **Account information** is kept while needed to administer the Account and, after closure, to settle outstanding matters and retain records lawfully required.
-- **Order, top-up, payment, refund and accounting records** are retained for the applicable legal recordkeeping period and for any relevant payment dispute or legal claim.
+- **Order, Token purchase, payment, refund and accounting records** are retained for the applicable legal recordkeeping period and for any relevant payment dispute or legal claim.
 - **Trade and delivery records** are retained as needed to evidence fulfilment, provide support and resolve related disputes.
 - **Support correspondence** is retained according to the nature of the enquiry, follow-up needs and any related claim or transaction.
 - **Security logs and verification material** are retained for a period proportionate to the security or verification purpose, any continuing investigation and any applicable legal obligation. Documents are not kept merely because they might be useful indefinitely.
