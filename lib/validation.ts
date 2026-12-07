@@ -52,3 +52,17 @@ export const resetSchema = z.object({
     .regex(/[A-Z]/, "Include an uppercase letter")
     .regex(/[0-9]/, "Include a number"),
 });
+
+/**
+ * Buyer profile — required before the first purchase. Accounts created via
+ * "Sign in with Steam" fill it in from the dashboard. Email is not verified.
+ * `password` is optional and only accepted for accounts that have none yet
+ * (Steam-only), so they can also log in with email.
+ */
+export const profileSchema = registerSchema
+  .omit({ agree: true, password: true })
+  .extend({
+    password: registerSchema.shape.password.optional().or(z.literal("")),
+  });
+
+export type ProfileInput = z.infer<typeof profileSchema>;

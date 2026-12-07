@@ -12,7 +12,8 @@ const secret = new TextEncoder().encode(
 
 export interface SessionPayload {
   userId: number;
-  email: string;
+  /** Null for accounts created via "Sign in with Steam" until a profile email is set. */
+  email: string | null;
 }
 
 export async function hashPassword(password: string) {
@@ -51,7 +52,7 @@ export async function getSession(): Promise<SessionPayload | null> {
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, secret);
-    return { userId: payload.userId as number, email: payload.email as string };
+    return { userId: payload.userId as number, email: (payload.email as string | null) ?? null };
   } catch {
     return null;
   }

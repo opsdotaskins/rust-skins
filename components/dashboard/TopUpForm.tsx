@@ -16,7 +16,7 @@ const PACKAGES = [1000, 2500, 5000, 10000];
  * HIGHLAND TOKENS calculator: the customer pays in EUR/USD/GBP and receives
  * tokens. The account never holds fiat — only tokens.
  */
-export function TopUpForm() {
+export function TopUpForm({ profileComplete = true }: { profileComplete?: boolean }) {
   const router = useRouter();
   const { meta, currency } = useCurrency();
   const [amount, setAmount] = useState<string>(() => priceFor(2500, meta.rate));
@@ -64,6 +64,13 @@ export function TopUpForm() {
 
   return (
     <form onSubmit={submit} className="card-surface space-y-5 p-6">
+      {!profileComplete && (
+        <div className="rounded-md border border-warn/40 bg-warn/5 p-3 text-sm">
+          <p className="text-parchment">Complete your profile to buy tokens.</p>
+          <p className="mt-1 text-[12px] text-sage">We need your email, name and address for the payment and your receipt.</p>
+          <Link href="/dashboard/profile?next=/dashboard/wallet" className="btn-gold mt-3 inline-flex text-sm">Complete profile</Link>
+        </div>
+      )}
       <div>
         <p className="engraved mb-2 text-[10px] text-sage">Choose a token pack</p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -129,7 +136,7 @@ export function TopUpForm() {
 
       {error && <p className="text-sm text-loss">{error}</p>}
 
-      <button type="submit" disabled={submitting || !valid || tokens < 1 || !agreed} className="btn-gold w-full">
+      <button type="submit" disabled={!profileComplete || submitting || !valid || tokens < 1 || !agreed} className="btn-gold w-full">
         {submitting
           ? "Redirecting to payment…"
           : valid && tokens > 0

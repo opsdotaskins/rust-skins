@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
+import { isProfileComplete } from "@/lib/profile";
 import { getUserOrders, getUserTransactions } from "@/lib/orders";
 import { Tokens } from "@/components/Price";
 
@@ -9,8 +10,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function DashboardHome() {
+export default async function DashboardHome({
+  searchParams,
+}: {
+  searchParams: Promise<{ welcome?: string }>;
+}) {
   const user = (await getCurrentUser())!;
+  const { welcome } = await searchParams;
+  const profileComplete = isProfileComplete(user);
   const [orders, txns] = await Promise.all([
     getUserOrders(user.id),
     getUserTransactions(user.id),
@@ -23,6 +30,22 @@ export default async function DashboardHome() {
 
   return (
     <div className="space-y-6">
+      {welcome === "steam" && (
+        <p className="rounded-md border border-profit/30 bg-profit/10 px-4 py-2 text-sm text-profit">
+          Signed in with Steam{user.steamName ? ` as ${user.steamName}` : ""}. Your rust-skins.com account is ready.
+        </p>
+      )}
+      {!profileComplete && (
+        <section className="corner-brackets flex flex-col gap-4 rounded-xl border border-gold/25 bg-card p-5 shadow-glow-soft sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-display text-lg font-semibold text-parchment">Complete your profile to start buying</h2>
+            <p className="text-sm text-sage">
+              Add your email, name, date of birth and address — we need them for payments, receipts and Steam trades.
+            </p>
+          </div>
+          <Link href="/dashboard/profile" className="btn-gold shrink-0 text-sm">Complete profile</Link>
+        </section>
+      )}
       {!(user.steamId && user.steamTradeToken) && (
         <section className="corner-brackets flex flex-col gap-4 rounded-xl border border-gold/25 bg-card p-5 shadow-glow-soft sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -90,15 +113,21 @@ export default async function DashboardHome() {
       </section>
 
       <section className="card-surface p-6">
-        <h2 className="mb-4 font-display text-lg font-semibold text-parchment">Account details</h2>
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="font-display text-lg font-semibold text-parchment">Account details</h2>
+          <Link href="/dashboard/profile" className="text-sm text-teal hover:text-gold">
+            {profileComplete ? "Edit" : "Complete"}
+          </Link>
+        </div>
         <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
-          <Field label="Name" value={`${user.firstName} ${user.lastName}`} />
-          <Field label="Email" value={user.email} />
-          <Field label="Phone" value={user.phone} />
+          <Field label="Name" value={[user.firstName, user.lastName].filter(Boolean).join(" ")} />
+          <Field label="Email" value={user.email ?? ""} />
+          <Field label="Phone" value={user.phone ?? ""} />
           <Field
             label="Address"
             value={[user.street, user.city, user.postalCode, user.country].filter(Boolean).join(", ")}
           />
+          {user.steamName && <Field label="Steam" value={user.steamName} />}
         </dl>
       </section>
     </div>
@@ -109,7 +138,7 @@ function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <dt className="engraved text-[9px] text-sage">{label}</dt>
-      <dd className="mt-0.5 text-parchment">{value}</dd>
+      <dd className="mt-0.5 text-parchment">{value || <span className="text-sage">Not set</span>}</dd>
     </div>
   );
 }

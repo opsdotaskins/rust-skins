@@ -1,3 +1,4 @@
+import { invoiceCustomer } from "@/lib/profile";
 import { getCurrentUser } from "@/lib/auth";
 import { getOrderByReference } from "@/lib/orders";
 import { buildInvoicePdf } from "@/lib/invoice";
@@ -20,9 +21,7 @@ export async function GET(
     reference: data.order.reference,
     date: new Date(data.order.createdAt),
     customer: {
-      name: `${user.firstName} ${user.lastName}`,
-      email: user.email,
-      address: `${user.street}, ${user.city}, ${user.country} ${user.postalCode}`,
+      ...invoiceCustomer(user),
     },
     lines: data.lines.map((l) => ({
       name: l.quantity > 1 ? `${l.name} × ${l.quantity}` : l.name,

@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { displayName } from "@/lib/profile";
 import { getCurrentUser } from "@/lib/auth";
 import { DashboardNav } from "@/components/dashboard/DashboardNav";
 
@@ -15,7 +16,7 @@ export default async function DashboardLayout({
       <div className="mb-8">
         <p className="engraved text-[10px] text-sage">Your vault</p>
         <h1 className="font-display text-3xl font-bold text-parchment">
-          Welcome back, {user.firstName}
+          Welcome back, {displayName(user)}
         </h1>
       </div>
       <div className="grid gap-6 md:grid-cols-[220px_1fr]">

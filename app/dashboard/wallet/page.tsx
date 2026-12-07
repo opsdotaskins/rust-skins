@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { getUserTransactions } from "@/lib/orders";
 import { Tokens } from "@/components/Price";
 import { TOKEN } from "@/lib/tokens";
+import { isProfileComplete } from "@/lib/profile";
 import { TopUpForm } from "@/components/dashboard/TopUpForm";
 
 export const metadata: Metadata = {
@@ -35,7 +36,7 @@ export default async function WalletPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <div>
           <h2 className="mb-3 font-display text-lg font-semibold text-parchment">Buy {TOKEN.name}</h2>
-          <TopUpForm />
+          <TopUpForm profileComplete={isProfileComplete(user)} />
         </div>
 
         <div>

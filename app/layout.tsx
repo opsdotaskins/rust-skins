@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { displayName } from "@/lib/profile";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
@@ -66,7 +67,7 @@ export default async function RootLayout({
           Skip to content
         </a>
         <Providers>
-          <Header user={user ? { firstName: user.firstName, balanceMinor: user.balanceMinor } : null} />
+          <Header user={user ? { firstName: displayName(user), balanceMinor: user.balanceMinor } : null} />
           <main id="main">{children}</main>
           <Footer />
           <CookieConsent />

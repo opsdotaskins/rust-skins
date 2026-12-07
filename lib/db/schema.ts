@@ -59,17 +59,19 @@ export const users = pgTable(
   "users",
   {
     id: serial("id").primaryKey(),
-    email: varchar("email", { length: 255 }).notNull(),
-    passwordHash: text("password_hash").notNull(),
-    firstName: varchar("first_name", { length: 120 }).notNull(),
-    lastName: varchar("last_name", { length: 120 }).notNull(),
-    phone: varchar("phone", { length: 40 }).notNull(),
-    dateOfBirth: date("date_of_birth").notNull(),
+    // Profile fields are nullable: "Sign in with Steam" creates an account with
+    // only the Steam identity. Buying requires a complete profile (lib/profile.ts).
+    email: varchar("email", { length: 255 }),
+    passwordHash: text("password_hash"),
+    firstName: varchar("first_name", { length: 120 }),
+    lastName: varchar("last_name", { length: 120 }),
+    phone: varchar("phone", { length: 40 }),
+    dateOfBirth: date("date_of_birth"),
     // Address split into 4 separate fields (client requirement)
-    street: varchar("street", { length: 255 }).notNull(),
-    city: varchar("city", { length: 120 }).notNull(),
-    country: varchar("country", { length: 120 }).notNull(),
-    postalCode: varchar("postal_code", { length: 40 }).notNull(),
+    street: varchar("street", { length: 255 }),
+    city: varchar("city", { length: 120 }),
+    country: varchar("country", { length: 120 }),
+    postalCode: varchar("postal_code", { length: 40 }),
     // Store wallet balance, stored in minor units (cents) of base currency USD
     balanceMinor: integer("balance_minor").notNull().default(0),
     emailVerified: boolean("email_verified").notNull().default(false),

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
-import { createWalletTopupInvoice } from "@/lib/orders";
+import { createWalletTopupInvoice, ProfileIncompleteError } from "@/lib/orders";
 import { type CurrencyCode } from "@/lib/currency";
 
 export const runtime = "nodejs";
@@ -39,6 +39,9 @@ export async function POST(req: Request) {
       hppUrl: result.hppUrl,
     });
   } catch (err) {
+    if (err instanceof ProfileIncompleteError) {
+      return NextResponse.json({ error: err.message, code: "PROFILE_INCOMPLETE" }, { status: 403 });
+    }
     console.error("Token purchase creation failed:", err);
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Token purchase failed" },

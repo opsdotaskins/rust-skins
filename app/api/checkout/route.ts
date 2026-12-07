@@ -10,6 +10,7 @@ import {
 import { buildInvoicePdf } from "@/lib/invoice";
 import { sendEmail, orderConfirmationEmail } from "@/lib/email";
 import { formatMinor } from "@/lib/currency";
+import { isProfileComplete, invoiceCustomer, displayName } from "@/lib/profile";
 
 export const runtime = "nodejs";
 
@@ -17,6 +18,13 @@ export async function POST(request: Request) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
+  }
+
+  if (!isProfileComplete(user)) {
+    return NextResponse.json(
+      { error: "Complete your profile (email, name and address) before buying.", code: "PROFILE_INCOMPLETE" },
+      { status: 403 }
+    );
   }
 
   let body: {
@@ -61,9 +69,7 @@ export async function POST(request: Request) {
         reference: result.reference,
         date: new Date(),
         customer: {
-          name: `${user.firstName} ${user.lastName}`,
-          email: user.email,
-          address: `${user.street}, ${user.city}, ${user.country} ${user.postalCode}`,
+          ...invoiceCustomer(user),
         },
         lines,
         subtotal: formatMinor(result.subtotalMinor, "USD"),
@@ -76,7 +82,7 @@ export async function POST(request: Request) {
         to: user.email,
         subject: `rust-skins.com order ${result.reference} confirmed`,
         html: orderConfirmationEmail(
-          user.firstName,
+          displayName(user),
           result.reference,
           formatMinor(result.totalMinor, "USD"),
           lines

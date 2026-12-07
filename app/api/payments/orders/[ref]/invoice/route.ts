@@ -1,3 +1,4 @@
+import { invoiceCustomer } from "@/lib/profile";
 import { eq } from "drizzle-orm";
 import { db, schema, ensureDb } from "@/lib/db";
 import { buildInvoicePdf } from "@/lib/invoice";
@@ -36,7 +37,7 @@ export async function GET(
     return new Response("User not found", { status: 404 });
   }
 
-  if (emailParam && user.email.toLowerCase() !== emailParam) {
+  if (emailParam && user.email?.toLowerCase() !== emailParam) {
     return new Response("Forbidden: email does not match order", { status: 403 });
   }
 
@@ -49,9 +50,7 @@ export async function GET(
     reference: order.reference,
     date: new Date(order.createdAt),
     customer: {
-      name: `${user.firstName} ${user.lastName}`,
-      email: user.email,
-      address: `${user.street}, ${user.city}, ${user.country} ${user.postalCode}`,
+      ...invoiceCustomer(user),
     },
     lines: lines.map((l) => ({
       name: l.quantity > 1 ? `${l.name} × ${l.quantity}` : l.name,

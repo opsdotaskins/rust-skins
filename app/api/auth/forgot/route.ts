@@ -21,7 +21,7 @@ export async function POST(request: Request) {
     .where(eq(schema.users.email, parsed.data.email.toLowerCase()))
     .limit(1);
 
-  if (user) {
+  if (user?.email) {
     const token = randomToken();
     await db.insert(schema.tokens).values({
       userId: user.id,
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     await sendEmail({
       to: user.email,
       subject: "Reset your rust-skins.com password",
-      html: passwordResetEmail(user.firstName, resetUrl),
+      html: passwordResetEmail(user.firstName ?? user.steamName ?? "there", resetUrl),
     }).catch((e) => console.error("Reset email failed:", e));
   }
 

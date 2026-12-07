@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { CheckoutForm } from "@/components/CheckoutForm";
 import { COMPANY } from "@/lib/config";
+import { isProfileComplete } from "@/lib/profile";
 
 export const metadata: Metadata = {
   title: "Checkout",
@@ -20,6 +21,7 @@ export default async function CheckoutPage() {
       <CheckoutForm
         seller={{ name: COMPANY.name, address: COMPANY.address }}
         balanceMinor={user.balanceMinor}
+        profileComplete={isProfileComplete(user)}
         steamLinked={Boolean(user.steamId && user.steamTradeToken)}
         steamName={user.steamName}
       />

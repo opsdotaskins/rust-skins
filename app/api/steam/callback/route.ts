@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { and, eq, ne } from "drizzle-orm";
 import { db, schema, ensureDb } from "@/lib/db";
-import { getCurrentUser, createSession, setPendingSteam } from "@/lib/auth";
+import { getCurrentUser, createSession } from "@/lib/auth";
+import { ensureSteamOnlyAccountsSupported } from "@/lib/profile";
 import { verifyCallback, getPlayerSummary, steamCallbackUrl } from "@/lib/steam";
 
 export const runtime = "nodejs";
@@ -25,12 +26,33 @@ export async function GET(request: Request) {
   // ── Linking mode: attach this SteamID to the signed-in user. ──
   if (user) {
     const [taken] = await db
-      .select({ id: schema.users.id })
+      .select({
+        id: schema.users.id,
+        email: schema.users.email,
+        balanceMinor: schema.users.balanceMinor,
+      })
       .from(schema.users)
       .where(and(eq(schema.users.steamId, steamId), ne(schema.users.id, user.id)))
       .limit(1);
     if (taken) {
-      return NextResponse.redirect(new URL("/dashboard/steam?steam=taken", url.origin));
+      // A bare account auto-created by an earlier "Sign in with Steam" (no
+      // email, no money, no orders) is folded into the signed-in account.
+      // Anything with real data stays protected.
+      const [hasOrder] = await db
+        .select({ id: schema.orders.id })
+        .from(schema.orders)
+        .where(eq(schema.orders.userId, taken.id))
+        .limit(1);
+      const [hasTxn] = await db
+        .select({ id: schema.transactions.id })
+        .from(schema.transactions)
+        .where(eq(schema.transactions.userId, taken.id))
+        .limit(1);
+      const isBareSteamAccount = !taken.email && taken.balanceMinor === 0 && !hasOrder && !hasTxn;
+      if (!isBareSteamAccount) {
+        return NextResponse.redirect(new URL("/dashboard/steam?steam=taken", url.origin));
+      }
+      await db.delete(schema.users).where(eq(schema.users.id, taken.id));
     }
     await db
       .update(schema.users)
@@ -56,8 +78,13 @@ export async function GET(request: Request) {
     return NextResponse.redirect(new URL("/dashboard", url.origin));
   }
 
-  // New SteamID: the store needs a full profile (email, address, 18+), so the
-  // visitor completes registration and the Steam account is linked on create.
-  await setPendingSteam({ steamId, steamName, steamAvatar });
-  return NextResponse.redirect(new URL("/register?steam=1", url.origin));
+  // New SteamID: create the account straight away from the Steam identity.
+  // Email, name and address are asked for later, before the first purchase.
+  await ensureSteamOnlyAccountsSupported();
+  const [created] = await db
+    .insert(schema.users)
+    .values({ steamId, steamName, steamAvatar })
+    .returning({ id: schema.users.id });
+  await createSession({ userId: created.id, email: null });
+  return NextResponse.redirect(new URL("/dashboard?welcome=steam", url.origin));
 }

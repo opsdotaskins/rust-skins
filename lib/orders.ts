@@ -11,6 +11,7 @@ import {
 } from "./sih";
 import { convertFromMinor, formatAmount, formatMinor, toGbpMinor, type CurrencyCode } from "./currency";
 import { formatTokens } from "./tokens";
+import { isProfileComplete, invoiceCustomer, displayName } from "./profile";
 import { buildInvoicePdf } from "./invoice";
 import {
   sendEmail,
@@ -37,6 +38,14 @@ export class SteamNotLinkedError extends Error {
   constructor() {
     super("Link your Steam account and trade URL before buying.");
     this.name = "SteamNotLinkedError";
+  }
+}
+
+/** Raised when the buyer has not filled in email, name and address yet. */
+export class ProfileIncompleteError extends Error {
+  constructor() {
+    super("Complete your profile (email, name and address) before buying.");
+    this.name = "ProfileIncompleteError";
   }
 }
 
@@ -73,6 +82,7 @@ export async function createOrder(
 
   const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
   if (!user) throw new Error("User not found");
+  if (!isProfileComplete(user)) throw new ProfileIncompleteError();
   if (!user.steamId || !user.steamTradeToken) throw new SteamNotLinkedError();
 
   const rows = await db.select().from(items).where(inArray(items.id, ids));
@@ -245,19 +255,18 @@ export async function topUp(
       reference: ref,
       date: new Date(),
       customer: {
-        name: `${u.firstName} ${u.lastName}`,
-        email: u.email,
-        address: `${u.street}, ${u.city}, ${u.country} ${u.postalCode}`,
+        ...invoiceCustomer(u),
       },
       lines: [{ name: `${formatTokens(amountMinor)} (HIGHLAND TOKENS)`, price: amount }],
       subtotal: amount,
       total: amount,
       currency: paid?.currency ?? "USD",
     });
+    if (!u.email) throw new Error("No email on account");
     await sendEmail({
       to: u.email,
       subject: `rust-skins.com HIGHLAND TOKENS purchase ${ref}`,
-      html: topUpReceiptEmail(u.firstName, ref, amount, formatTokens(amountMinor), formatTokens(newBalance)),
+      html: topUpReceiptEmail(displayName(u), ref, amount, formatTokens(amountMinor), formatTokens(newBalance)),
       attachments: [{ filename: `receipt-${ref}.pdf`, content: pdf, contentType: "application/pdf" }],
     });
   } catch (e) {
@@ -270,13 +279,13 @@ export async function topUp(
 async function notifyOrderCustomer(orderId: number, build: (name: string, reference: string, total: string) => { subject: string; html: string }) {
   try {
     const [row] = await db
-      .select({ reference: orders.reference, totalMinor: orders.totalMinor, email: users.email, firstName: users.firstName })
+      .select({ reference: orders.reference, totalMinor: orders.totalMinor, email: users.email, firstName: users.firstName, steamName: users.steamName })
       .from(orders)
       .innerJoin(users, eq(orders.userId, users.id))
       .where(eq(orders.id, orderId))
       .limit(1);
-    if (!row) return;
-    const { subject, html } = build(row.firstName, row.reference, formatMinor(row.totalMinor, "USD"));
+    if (!row?.email) return;
+    const { subject, html } = build(displayName(row), row.reference, formatMinor(row.totalMinor, "USD"));
     await sendEmail({ to: row.email, subject, html });
   } catch (e) {
     console.error("Order notification email failed:", e);
@@ -296,6 +305,7 @@ export async function createPendingCardOrder(userId: number, cart: CartInput[]) 
 
   const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
   if (!user) throw new Error("User not found");
+  if (!isProfileComplete(user)) throw new ProfileIncompleteError();
   if (!user.steamId || !user.steamTradeToken) throw new SteamNotLinkedError();
 
   const rows = await db.select().from(items).where(inArray(items.id, ids));
@@ -403,6 +413,7 @@ export async function createWalletTopupInvoice(
 
   const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
   if (!user) throw new Error("User not found");
+  if (!isProfileComplete(user)) throw new ProfileIncompleteError();
 
   const amountMinor = toGbpMinor(amount, currency);
   if (!Number.isFinite(amountMinor) || amountMinor <= 0) {
@@ -534,9 +545,7 @@ export async function completePaidOrder(orderId: number) {
       reference: order.reference,
       date: new Date(),
       customer: {
-        name: `${user.firstName} ${user.lastName}`,
-        email: user.email,
-        address: `${user.street}, ${user.city}, ${user.country} ${user.postalCode}`,
+        ...invoiceCustomer(user),
       },
       lines: formattedLines,
       subtotal: formatMinor(order.subtotalMinor, "USD"),
@@ -545,11 +554,12 @@ export async function completePaidOrder(orderId: number) {
       currency: "USD",
     });
 
+    if (!user.email) throw new Error("No email on account");
     await sendEmail({
       to: user.email,
       subject: `rust-skins.com order ${order.reference} confirmed`,
       html: orderConfirmationEmail(
-        user.firstName,
+        displayName(user),
         order.reference,
         formatMinor(order.totalMinor, "USD"),
         formattedLines

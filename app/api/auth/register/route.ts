@@ -85,9 +85,9 @@ export async function POST(request: Request) {
 
   const verifyUrl = `${SITE.url}/verify?token=${token}`;
   await sendEmail({
-    to: user.email,
+    to: data.email.toLowerCase(),
     subject: "Confirm your rust-skins.com account",
-    html: registrationConfirmationEmail(user.firstName, verifyUrl),
+    html: registrationConfirmationEmail(data.firstName, verifyUrl),
   }).catch((e) => console.error("Registration email failed:", e));
 
   if (pendingSteam) await clearPendingSteam();

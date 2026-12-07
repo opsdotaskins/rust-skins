@@ -12,11 +12,13 @@ import { TOKEN, formatTokens } from "@/lib/tokens";
 export function CheckoutForm({
   seller,
   balanceMinor,
+  profileComplete,
   steamLinked,
   steamName,
 }: {
   seller: { name: string; address: string };
   balanceMinor: number;
+  profileComplete: boolean;
   steamLinked: boolean;
   steamName: string | null;
 }) {
@@ -31,6 +33,7 @@ export function CheckoutForm({
   const totalMinor = cart.subtotalMinor + VALUES.serviceFeeMinor;
   const canUseBalance = balanceMinor >= totalMinor;
   const canPay =
+    profileComplete &&
     steamLinked &&
     agreed &&
     !submitting &&
@@ -78,6 +81,16 @@ export function CheckoutForm({
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
       <div className="space-y-6">
+        {!profileComplete && (
+          <section className="rounded-md border border-warn/40 bg-warn/5 p-4 text-sm">
+            <p className="text-parchment">Complete your profile to buy.</p>
+            <p className="mt-1 text-[12px] text-sage">
+              We need your email, name, date of birth and address for the payment, your receipt and the invoice.
+            </p>
+            <Link href="/dashboard/profile?next=/checkout" className="btn-gold mt-3 inline-flex">Complete profile</Link>
+          </section>
+        )}
+
         {/* Steam delivery target */}
         <section className="card-surface p-5">
           <p className="engraved mb-3 text-[10px] text-gold">Delivery</p>
@@ -233,7 +246,9 @@ export function CheckoutForm({
             ? paymentMethod === "card"
               ? "Redirecting to payment…"
               : "Processing…"
-            : !steamLinked
+            : !profileComplete
+              ? "Complete profile to continue"
+              : !steamLinked
               ? "Link Steam to continue"
               : !agreed
                 ? "Agree to terms to continue"
